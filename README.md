@@ -35,7 +35,8 @@ kahaani-site/
 │       └── formspreeService.js # Formspree sync service
 └── kahaani/
     ├── index.html           # Frontend website (HTML, CSS, JS)
-    └── images/              # Portfolio photography & assets
+    ├── images/photography/  # Cafes, bar and events photos
+    └── videos/video-editing/ # Edited videos
 ```
 
 ---

@@ -1465,6 +1465,17 @@
             .footer-logo { font-size: 2.6rem; }
             .footer-bottom { align-items: flex-start; flex-direction: column; }
         }
+        .work-filters[hidden] { display: none; }
+        .work-video-wrapper video { width: 100%; height: 100%; object-fit: contain; background: #111; }
+
+        .reels-section { background: #f1ede6; }
+        .reels-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        @media (max-width: 900px) {
+            .reels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .reels-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1528,15 +1539,15 @@
                 </div>
                 <div class="hero-gallery" aria-label="Featured Kahaani creative work">
                     <figure class="hero-shot">
-                        <img src="images/cafes/cafe1.jpg" alt="Coffee and latte art photographed for a local cafe">
+                        <img src="images/photography/cafes/cafe1.jpg" alt="Coffee and latte art photographed for a local cafe">
                         <figcaption class="hero-shot-label">Brand storytelling · Cafes</figcaption>
                     </figure>
                     <figure class="hero-shot">
-                        <img src="images/bar/bar1.jpg" alt="Espresso martini being poured behind a bar">
+                        <img src="images/photography/bar/bar1.jpg" alt="Espresso martini being poured behind a bar">
                         <figcaption class="hero-shot-label">Visuals · Hospitality</figcaption>
                     </figure>
                     <figure class="hero-shot">
-                        <img src="images/events/event1.jpg" alt="Live performers on stage at a music event">
+                        <img src="images/photography/events/event1.jpg" alt="Live performers on stage at a music event">
                         <figcaption class="hero-shot-label">Stories · Experiences</figcaption>
                     </figure>
                 </div>
@@ -1573,8 +1584,13 @@
                 <!-- Filter Controls -->
                 <div class="work-filters">
                     <button class="filter-btn active" data-filter="all">All Work</button>
+                    <button class="filter-btn" data-filter="photography">Photography</button>
+                    <button class="filter-btn" data-filter="video">Video Editing</button>
+                </div>
+                <div class="work-filters work-subfilters" hidden>
+                    <button class="filter-btn active" data-filter="photography">All Photos</button>
                     <button class="filter-btn" data-filter="cafes">Cafes</button>
-                    <button class="filter-btn" data-filter="bar">Bar &amp; Baverages</button>
+                    <button class="filter-btn" data-filter="bar">Bar &amp; Beverages</button>
                     <button class="filter-btn" data-filter="events">Events</button>
                 </div>
 
@@ -1583,7 +1599,7 @@
                     <!-- Cafe Item 1 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe1.jpg" alt="Blakku Coffee ceramic cup with latte art on a bright yellow background, surrounded by coffee beans">
+                            <img src="images/photography/cafes/cafe1.jpg" alt="Blakku Coffee ceramic cup with latte art on a bright yellow background, surrounded by coffee beans">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1592,13 +1608,13 @@
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 1 -->
+                    <!-- Bar & Beverages Item 1 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar1.jpg" alt="Bartender pouring a frothy espresso martini from a patterned shaker into a coupe glass at the bar" style="object-position: center 80%;">
+                            <img src="images/photography/bar/bar1.jpg" alt="Bartender pouring a frothy espresso martini from a patterned shaker into a coupe glass at the bar" style="object-position: center 80%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Espresso Martini Pour</h3>
                             <p class="work-desc">Signature cocktail pour captured mid-action behind the bar.</p>
                         </div>
@@ -1607,7 +1623,7 @@
                     <!-- Event Item 1 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event1.jpg" alt="Live music event stage with a group of performers standing in front of a lit backdrop and Big Bull signage">
+                            <img src="images/photography/events/event1.jpg" alt="Live music event stage with a group of performers standing in front of a lit backdrop and Big Bull signage">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1619,7 +1635,7 @@
                     <!-- Cafe Item 2 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe2.jpg" alt="Caramel-drizzled pastry on a ceramic plate at a cafe table with a wooden cutlery holder">
+                            <img src="images/photography/cafes/cafe2.jpg" alt="Caramel-drizzled pastry on a ceramic plate at a cafe table with a wooden cutlery holder">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1628,13 +1644,13 @@
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 2 -->
+                    <!-- Bar & Beverages Item 2 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar2.jpg" alt="Coupe cocktail topped with a smoking cinnamon stick, with smoke curling upward against a blurred palm-leaf background" style="object-position: center 92%;">
+                            <img src="images/photography/bar/bar2.jpg" alt="Coupe cocktail topped with a smoking cinnamon stick, with smoke curling upward against a blurred palm-leaf background" style="object-position: center 92%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Smoked Cinnamon Cocktail</h3>
                             <p class="work-desc">Atmospheric beverage shot with rising smoke and a cinnamon garnish.</p>
                         </div>
@@ -1643,7 +1659,7 @@
                     <!-- Event Item 2 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event2.jpg" alt="Two DJs with arms raised at the decks as colourful smoke and stage lights fill the background">
+                            <img src="images/photography/events/event2.jpg" alt="Two DJs with arms raised at the decks as colourful smoke and stage lights fill the background">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1655,7 +1671,7 @@
                     <!-- Cafe Item 3 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe3.jpg" alt="Overhead view of a Sankranti festive thali on a banana leaf with bowls, fritters and snacks on a wooden table">
+                            <img src="images/photography/cafes/cafe3.jpg" alt="Overhead view of a Sankranti festive thali on a banana leaf with bowls, fritters and snacks on a wooden table">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1667,7 +1683,7 @@
                     <!-- Cafe Item 4 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe4.jpg" alt="Barista grating chocolate over an Irish coffee topped with whipped cream">
+                            <img src="images/photography/cafes/cafe4.jpg" alt="Barista grating chocolate over an Irish coffee topped with whipped cream">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1679,7 +1695,7 @@
                     <!-- Cafe Item 5 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe5.jpg" alt="Overhead shot of grilled tandoori chicken with red cabbage slaw and sauce dots on a glazed plate">
+                            <img src="images/photography/cafes/cafe5.jpg" alt="Overhead shot of grilled tandoori chicken with red cabbage slaw and sauce dots on a glazed plate">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1691,7 +1707,7 @@
                     <!-- Cafe Item 6 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe6.jpg" alt="Chef in a black glove garnishing a tandoori chicken plate with microgreens" style="object-position: center 90%;">
+                            <img src="images/photography/cafes/cafe6.jpg" alt="Chef in a black glove garnishing a tandoori chicken plate with microgreens" style="object-position: center 90%;">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1703,7 +1719,7 @@
                     <!-- Cafe Item 7 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe7.jpg" alt="Loaded chicken wrap topped with fresh salsa and microgreens in a tan ceramic bowl">
+                            <img src="images/photography/cafes/cafe7.jpg" alt="Loaded chicken wrap topped with fresh salsa and microgreens in a tan ceramic bowl">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1715,7 +1731,7 @@
                     <!-- Cafe Item 8 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe8.jpg" alt="Bowl of spicy keema served with toasted pav on a grey ceramic plate">
+                            <img src="images/photography/cafes/cafe8.jpg" alt="Bowl of spicy keema served with toasted pav on a grey ceramic plate">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1727,7 +1743,7 @@
                     <!-- Cafe Item 9 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe9.jpg" alt="Golden baked cheese dish garnished with microgreens, served with toasted bread slices">
+                            <img src="images/photography/cafes/cafe9.jpg" alt="Golden baked cheese dish garnished with microgreens, served with toasted bread slices">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1739,7 +1755,7 @@
                     <!-- Cafe Item 10 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe10.jpg" alt="Two crumbed arancini topped with grated cheese and parsley on printed paper in a small bowl">
+                            <img src="images/photography/cafes/cafe10.jpg" alt="Two crumbed arancini topped with grated cheese and parsley on printed paper in a small bowl">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1751,7 +1767,7 @@
                     <!-- Cafe Item 11 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe11.jpg" alt="Close-up of chicken parmigiana with melted mozzarella, tomato sauce and fresh basil on a white plate">
+                            <img src="images/photography/cafes/cafe11.jpg" alt="Close-up of chicken parmigiana with melted mozzarella, tomato sauce and fresh basil on a white plate">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1763,7 +1779,7 @@
                     <!-- Cafe Item 12 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe12.jpg" alt="Table styled with two Italian mains, side ingredients and a CIAO menu on a clipboard">
+                            <img src="images/photography/cafes/cafe12.jpg" alt="Table styled with two Italian mains, side ingredients and a CIAO menu on a clipboard">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1775,7 +1791,7 @@
                     <!-- Cafe Item 13 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe13.jpg" alt="Wood-fired mushroom pizza on a wooden board beside bowls of cheese, mushrooms, chilli flakes and herbs">
+                            <img src="images/photography/cafes/cafe13.jpg" alt="Wood-fired mushroom pizza on a wooden board beside bowls of cheese, mushrooms, chilli flakes and herbs">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1787,7 +1803,7 @@
                     <!-- Cafe Item 14 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe14.jpg" alt="Spaghetti with sun-dried tomatoes, parmesan crisps and garlic bread, with small bowls of toppings on a leather surface">
+                            <img src="images/photography/cafes/cafe14.jpg" alt="Spaghetti with sun-dried tomatoes, parmesan crisps and garlic bread, with small bowls of toppings on a leather surface">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1799,7 +1815,7 @@
                     <!-- Cafe Item 15 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe15.jpg" alt="Crispy spiced fried chicken drizzled with white sauce on a long platter with a dip bowl">
+                            <img src="images/photography/cafes/cafe15.jpg" alt="Crispy spiced fried chicken drizzled with white sauce on a long platter with a dip bowl">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1811,7 +1827,7 @@
                     <!-- Cafe Item 16 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe16.jpg" alt="Chocolate dessert platter on a stone slab surrounded by dramatic smoke, with a Copper &amp; Coal chocolate seal">
+                            <img src="images/photography/cafes/cafe16.jpg" alt="Chocolate dessert platter on a stone slab surrounded by dramatic smoke, with a Copper &amp; Coal chocolate seal">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1823,7 +1839,7 @@
                     <!-- Cafe Item 17 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe17.jpg" alt="Chef pouring soup into a bowl at a guest's table during a plated dinner service">
+                            <img src="images/photography/cafes/cafe17.jpg" alt="Chef pouring soup into a bowl at a guest's table during a plated dinner service">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1835,7 +1851,7 @@
                     <!-- Cafe Item 18 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe18.jpg" alt="Chef's hand finishing plated dishes topped with crispy fried carrot strands in the kitchen">
+                            <img src="images/photography/cafes/cafe18.jpg" alt="Chef's hand finishing plated dishes topped with crispy fried carrot strands in the kitchen">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1847,7 +1863,7 @@
                     <!-- Cafe Item 19 -->
                     <article class="work-card" data-category="cafes">
                         <div class="work-img-wrapper">
-                            <img src="images/cafes/cafe19.jpg" alt="Chef using tongs to plate shredded chicken at the kitchen pass with a steaming pan behind">
+                            <img src="images/photography/cafes/cafe19.jpg" alt="Chef using tongs to plate shredded chicken at the kitchen pass with a steaming pan behind">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Cafes</span>
@@ -1859,7 +1875,7 @@
                     <!-- Event Item 3 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event3.jpg" alt="DJ with one arm raised performing at the decks in front of a glowing blue LED screen">
+                            <img src="images/photography/events/event3.jpg" alt="DJ with one arm raised performing at the decks in front of a glowing blue LED screen">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1871,7 +1887,7 @@
                     <!-- Event Item 4 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event4.jpg" alt="Wide view of a club with green laser beams fanning out from the DJ booth">
+                            <img src="images/photography/events/event4.jpg" alt="Wide view of a club with green laser beams fanning out from the DJ booth">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1883,7 +1899,7 @@
                     <!-- Event Item 5 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event5.jpg" alt="DJ mid-performance at the decks under red spotlights with neon signage behind">
+                            <img src="images/photography/events/event5.jpg" alt="DJ mid-performance at the decks under red spotlights with neon signage behind">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1895,7 +1911,7 @@
                     <!-- Event Item 6 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event6.jpg" alt="Partygoers on the dance floor pointing towards the stage in a dark, atmospheric club">
+                            <img src="images/photography/events/event6.jpg" alt="Partygoers on the dance floor pointing towards the stage in a dark, atmospheric club">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1907,7 +1923,7 @@
                     <!-- Event Item 7 -->
                     <article class="work-card" data-category="events">
                         <div class="work-img-wrapper">
-                            <img src="images/events/event7.jpg" alt="Female DJ wearing headphones performing at the decks under blue club lighting">
+                            <img src="images/photography/events/event7.jpg" alt="Female DJ wearing headphones performing at the decks under blue club lighting">
                         </div>
                         <div class="work-info">
                             <span class="work-category">Events</span>
@@ -1916,111 +1932,238 @@
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 3 -->
+                    <!-- Bar & Beverages Item 3 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar3.jpg" alt="Bartender in a leather apron and glasses holding two steel cocktail shakers in a dark, moody bar" style="object-position: center 60%;">
+                            <img src="images/photography/bar/bar3.jpg" alt="Bartender in a leather apron and glasses holding two steel cocktail shakers in a dark, moody bar" style="object-position: center 60%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Behind the Bar</h3>
                             <p class="work-desc">Confident bartender portrait with shakers in hand, shot in low light.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 4 -->
+                    <!-- Bar & Beverages Item 4 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar4.jpg" alt="Close-up of hands sprinkling orange spice from a bottle onto a glass rim, with grains falling in mid-air" style="object-position: center 45%;">
+                            <img src="images/photography/bar/bar4.jpg" alt="Close-up of hands sprinkling orange spice from a bottle onto a glass rim, with grains falling in mid-air" style="object-position: center 45%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Spice Rim Detail</h3>
                             <p class="work-desc">Macro action frame of spice being dusted onto a cocktail glass.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 5 -->
+                    <!-- Bar & Beverages Item 5 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar5.jpg" alt="Tall glass of layered orange and pink cooler with a lime wheel, mint and a glass straw on a wooden ledge" style="object-position: center 80%;">
+                            <img src="images/photography/bar/bar5.jpg" alt="Tall glass of layered orange and pink cooler with a lime wheel, mint and a glass straw on a wooden ledge" style="object-position: center 80%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Citrus Cooler</h3>
                             <p class="work-desc">Colourful long-drink shot with a lime wheel and mint garnish.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 6 -->
+                    <!-- Bar & Beverages Item 6 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar6.jpg" alt="Chilled red cocktail in a stemmed glass garnished with a rosemary sprig against a teal window backdrop" style="object-position: center 75%;">
+                            <img src="images/photography/bar/bar6.jpg" alt="Chilled red cocktail in a stemmed glass garnished with a rosemary sprig against a teal window backdrop" style="object-position: center 75%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Rosemary Signature Sip</h3>
                             <p class="work-desc">Moody cocktail styling with a fresh rosemary garnish.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 7 -->
+                    <!-- Bar & Beverages Item 7 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar7.jpg" alt="Bar counter with a lit tequila bottle display and a gold birdcage holding a blue figurine, with bartenders blurred behind" style="object-position: center 75%;">
+                            <img src="images/photography/bar/bar7.jpg" alt="Bar counter with a lit tequila bottle display and a gold birdcage holding a blue figurine, with bartenders blurred behind" style="object-position: center 75%;">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Tequila Bar Counter</h3>
                             <p class="work-desc">Warm bar-counter scene with a lit bottle display and decorative details.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 8 -->
+                    <!-- Bar & Beverages Item 8 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar8.jpg" alt="Table with layered coffee drink, colourful mocktails, toast, a baked dish and loaded plates on a tiled tabletop">
+                            <img src="images/photography/bar/bar8.jpg" alt="Table with layered coffee drink, colourful mocktails, toast, a baked dish and loaded plates on a tiled tabletop">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Drinks &amp; Bites Table</h3>
                             <p class="work-desc">Table-scape pairing signature drinks with small plates and mains.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 9 -->
+                    <!-- Bar & Beverages Item 9 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar9.jpg" alt="Slice of mango cheesecake topped with a honeycomb tuile, cream swirls and mint on a white plate against a dark background">
+                            <img src="images/photography/bar/bar9.jpg" alt="Slice of mango cheesecake topped with a honeycomb tuile, cream swirls and mint on a white plate against a dark background">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Mango Cheesecake</h3>
                             <p class="work-desc">Dark, dramatic dessert shot finished with a honeycomb garnish.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 10 -->
+                    <!-- Bar & Beverages Item 10 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar10.jpg" alt="Chef carrying a ceramic platter of grilled vegetable kebabs with green chutney and a yoghurt onion dip">
+                            <img src="images/photography/bar/bar10.jpg" alt="Chef carrying a ceramic platter of grilled vegetable kebabs with green chutney and a yoghurt onion dip">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Kebab Platter Service</h3>
                             <p class="work-desc">Chef-served starter shot with chutney and a creamy onion dip.</p>
                         </div>
                     </article>
 
-                    <!-- Bar & Baverages Item 11 -->
+                    <!-- Bar & Beverages Item 11 -->
                     <article class="work-card" data-category="bar">
                         <div class="work-img-wrapper">
-                            <img src="images/bar/bar11.jpg" alt="Crispy spiced chicken pieces in a ceramic bowl with curry leaves, dried chillies, and a dipping sauce on a dark slate">
+                            <img src="images/photography/bar/bar11.jpg" alt="Crispy spiced chicken pieces in a ceramic bowl with curry leaves, dried chillies, and a dipping sauce on a dark slate">
                         </div>
                         <div class="work-info">
-                            <span class="work-category">Bar &amp; Baverages</span>
+                            <span class="work-category">Bar &amp; Beverages</span>
                             <h3 class="work-title">Spiced Chicken Bites</h3>
                             <p class="work-desc">Rich, textured bar-snack shot styled with curry leaves and chillies.</p>
+                        </div>
+                    </article>
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/intro.jpg" src="videos/video-editing/intro.mp4" aria-label="Podcast Intro"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Podcast Intro</h3>
+                            <p class="work-desc">Opening edit for the Square Circle Podcast.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/business-frame.jpg" src="videos/video-editing/business-frame.mp4" aria-label="Business Frame"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Business Frame</h3>
+                            <p class="work-desc">Vertical talking-head reel with animated captions.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/honestly-business.jpg" src="videos/video-editing/honestly-business.mp4" aria-label="Business Talk Reel"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Business Talk Reel</h3>
+                            <p class="work-desc">Vertical reel with styled captions.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/raw-vs-final.jpg" src="videos/video-editing/raw-vs-final.mp4" aria-label="Raw vs Final"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Raw vs Final</h3>
+                            <p class="work-desc">Before and after comparison of an edit.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/motion-graphics.jpg" src="videos/video-editing/motion-graphics.mp4" aria-label="Motion Graphics"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Motion Graphics</h3>
+                            <p class="work-desc">Collage-style motion graphics piece.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/pretty-so-fine.jpg" src="videos/video-editing/pretty-so-fine.mp4" aria-label="Pretty So Fine"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Pretty So Fine</h3>
+                            <p class="work-desc">Typography-led animated edit.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-category="video">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/video-posters/running-post.jpg" src="videos/video-editing/running-post.mp4" aria-label="Running Post"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Video Editing</span>
+                            <h3 class="work-title">Running Post</h3>
+                            <p class="work-desc">Animated calendar-style post.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             REELS SECTION
+        ----------------------------------------------------------------- -->
+        <section id="reels" class="reels-section section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-kicker">Short-form stories</span>
+                    <h2 class="section-title">Reels</h2>
+                    <p class="section-subtitle">Selected social reels, separate from our video editing work.</p>
+                </div>
+                <div class="work-grid reels-grid">
+                    <article class="work-card">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/reel-posters/akan.jpg" src="videos/reels/akan.mp4" aria-label="AKAN reel"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Reel</span>
+                            <h3 class="work-title">AKAN</h3>
+                        </div>
+                    </article>
+                    <article class="work-card">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/reel-posters/the-bake-factory.jpg" src="videos/reels/the-bake-factory.mp4" aria-label="The Bake Factory reel"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Reel</span>
+                            <h3 class="work-title">THE BAKE FACTORY</h3>
+                        </div>
+                    </article>
+                    <article class="work-card">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/reel-posters/naughty-kodi.jpg" src="videos/reels/naughty-kodi.mp4" aria-label="Naughty Kodi reel"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Reel</span>
+                            <h3 class="work-title">NAUGHTY KODI</h3>
+                        </div>
+                    </article>
+                    <article class="work-card">
+                        <div class="work-img-wrapper work-video-wrapper">
+                            <video controls playsinline preload="none" poster="images/reel-posters/makau.jpg" src="videos/reels/makau.mp4" aria-label="Makau reel"></video>
+                        </div>
+                        <div class="work-info">
+                            <span class="work-category">Reel</span>
+                            <h3 class="work-title">MAKAU</h3>
                         </div>
                     </article>
                 </div>
@@ -2033,14 +2176,28 @@
         <section id="services" class="services-section section-padding">
             <div class="container">
                 <div class="section-header text-center">
-                    <h2 class="section-title">Everything you need to show up better.</h2>
+                    <h2 class="section-title">One team for your whole creative journey.</h2>
                     <p class="section-subtitle">
-                        Simple services for businesses that want better content, a stronger online presence, and a more professional brand.
+                        Take one service or combine several. From content and design to web and marketing, we shape every project around your story.
                     </p>
                 </div>
 
                 <div class="services-grid">
-                    <!-- Service 1 -->
+                    <article class="service-card">
+                        <div>
+                            <div class="service-icon" aria-hidden="true">
+                                <svg class="icon-svg" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M8 12h8M12 8v8"></path>
+                                </svg>
+                            </div>
+                            <h3 class="service-title">Social Media Management</h3>
+                            <p class="service-description">
+                                Strategy, account management, content planning, posting, captions, community management and growth strategy.
+                            </p>
+                        </div>
+                    </article>
+
                     <article class="service-card">
                         <div>
                             <div class="service-icon" aria-hidden="true">
@@ -2049,14 +2206,13 @@
                                     <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
                                 </svg>
                             </div>
-                            <h3 class="service-title">Reel Videography</h3>
+                            <h3 class="service-title">Content &amp; Reel Production</h3>
                             <p class="service-description">
-                                Professionally shot and edited short-form video made for social media.
+                                Reels, promotional and product videos, brand films, YouTube and podcast production, business shoots and scripting.
                             </p>
                         </div>
                     </article>
 
-                    <!-- Service 2 -->
                     <article class="service-card">
                         <div>
                             <div class="service-icon" aria-hidden="true">
@@ -2067,12 +2223,11 @@
                             </div>
                             <h3 class="service-title">Photography</h3>
                             <p class="service-description">
-                                10–20 professionally captured and edited photos for your business.
+                                Product, food and beverage, restaurant, portrait, corporate, event and lifestyle photography.
                             </p>
                         </div>
                     </article>
 
-                    <!-- Service 3 -->
                     <article class="service-card">
                         <div>
                             <div class="service-icon" aria-hidden="true">
@@ -2082,30 +2237,27 @@
                                     <line x1="12" y1="17" x2="12" y2="21"></line>
                                 </svg>
                             </div>
-                            <h3 class="service-title">Website</h3>
+                            <h3 class="service-title">Website Development</h3>
                             <p class="service-description">
-                                A clean, responsive website that gives your business a professional home online.
+                                Business and portfolio websites, personal brand sites, landing pages, redesigns and ongoing maintenance.
                             </p>
                         </div>
                     </article>
 
-                    <!-- Service 4 -->
                     <article class="service-card">
                         <div>
                             <div class="service-icon" aria-hidden="true">
                                 <svg class="icon-svg" viewBox="0 0 24 24">
-                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    <path d="M12 2l2.1 6.1L20 10l-5.9 1.9L12 18l-2.1-6.1L4 10l5.9-1.9L12 2z"></path>
                                 </svg>
                             </div>
-                            <h3 class="service-title">Social Media Marketing</h3>
+                            <h3 class="service-title">Branding &amp; Creative Design</h3>
                             <p class="service-description">
-                                We handle, tune and improve your social presence with a strategy built around your business.
+                                Logo and brand identity, guidelines, social creatives, posters, brochures, thumbnails and presentations.
                             </p>
                         </div>
                     </article>
 
-                    <!-- Service 5 -->
                     <article class="service-card">
                         <div>
                             <div class="service-icon" aria-hidden="true">
@@ -2116,9 +2268,24 @@
                                     <line x1="3" y1="10" x2="21" y2="10"></line>
                                 </svg>
                             </div>
-                            <h3 class="service-title">Event Photography &amp; Videography</h3>
+                            <h3 class="service-title">Event &amp; Promotional Marketing</h3>
                             <p class="service-description">
-                                Complete coverage for your event: photography, videography, reels and highlight videos.
+                                Event campaigns and promotions, social campaigns, influencer collaborations, coverage and venue marketing.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div>
+                            <div class="service-icon" aria-hidden="true">
+                                <svg class="icon-svg" viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+                                    <polygon points="10 9 16 12 10 15 10 9"></polygon>
+                                </svg>
+                            </div>
+                            <h3 class="service-title">Video Editing &amp; Post-Production</h3>
+                            <p class="service-description">
+                                YouTube, Reels, podcast, wedding, event and corporate editing, cinematic edits, captions, motion graphics and sound design.
                             </p>
                         </div>
                     </article>
@@ -2127,177 +2294,47 @@
         </section>
 
         <!-- -----------------------------------------------------------------
-             COMPLETE GROWTH PACKAGE
+             SERVICE PACKAGES
         ----------------------------------------------------------------- -->
         <section id="package" class="package-section">
             <div class="container">
                 <div class="package-card">
-                    <div class="package-grid">
-                        <div class="package-content">
-                            <span class="tag-pill tag-pill-dark">Featured Bundle</span>
-                            <h2 class="package-header-text">The Complete Brand Package</h2>
-                            <p style="color: var(--color-brand-gold); font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">
-                                Everything your business needs to get online.
-                            </p>
-                            <p class="package-desc">
-                                Everything your business needs to create a professional first impression online — without piecing together multiple services.
-                            </p>
-
+                    <span class="tag-pill tag-pill-dark">Flexible Services</span>
+                    <h2 class="package-header-text">Take one service or build your own mix.</h2>
+                    <p class="package-desc">Choose an individual service, combine services for a joined-up result, or tell us your goal and we’ll shape a plan around it.</p>
+                    <div class="package-tier-grid package-tier-grid--3" style="margin-top: 2rem;">
+                        <div class="package-pricing-box">
+                            <span class="package-price-label">Individual Services</span>
                             <ul class="package-features">
                                 <li class="package-feature-item">
                                     <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span><strong>Professionally produced</strong> reels</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span><strong>Edited</strong> photographs</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span><strong>Professional</strong> business website</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="package-pricing-box">
-                            <a href="#enquiry" onclick="preselectPackage()" class="btn btn-gold btn-block">Get the Complete Package</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Content Packages -->
-                <div class="package-card">
-                    <span class="tag-pill tag-pill-dark">Content Packs</span>
-                    <h2 class="package-header-text">Content Packages</h2>
-                    <div class="package-tier-grid package-tier-grid--3">
-                        <div class="package-pricing-box">
-                            <span class="package-price-label">4-Reel Pack</span>
-                            <ul class="package-features">
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>4 reels</span>
+                                    <span>Pick any service on its own</span>
                                 </li>
                             </ul>
                             <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
                         </div>
                         <div class="package-pricing-box">
-                            <span class="package-price-label">Content Pack</span>
+                            <span class="package-price-label">Bundled Packages</span>
                             <ul class="package-features">
                                 <li class="package-feature-item">
                                     <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>4 reels</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>20 edited photos</span>
+                                    <span>Combine services such as photography, reels and social media</span>
                                 </li>
                             </ul>
                             <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
                         </div>
                         <div class="package-pricing-box">
-                            <span class="package-price-label">Brand Starter</span>
+                            <span class="package-price-label">Custom Projects</span>
                             <ul class="package-features">
                                 <li class="package-feature-item">
                                     <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Website</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Content package</span>
+                                    <span>Tell us your goal and we’ll shape a plan around it</span>
                                 </li>
                             </ul>
                             <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
                         </div>
                     </div>
-                </div>
-
-                <!-- Event Coverage Packages -->
-                <div class="package-card">
-                    <span class="tag-pill tag-pill-dark">Events</span>
-                    <h2 class="package-header-text">Event Coverage Packages</h2>
-                    <div class="package-tier-grid">
-                        <div class="package-pricing-box">
-                            <span class="package-price-label">Essential</span>
-                            <ul class="package-features">
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Up to 2 hours</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>50+ edited photos</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>1 short reel</span>
-                                </li>
-                            </ul>
-                            <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
-                        </div>
-                        <div class="package-pricing-box">
-                            <span class="package-price-label">Standard</span>
-                            <ul class="package-features">
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Up to 4 hours</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>100+ edited photos</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>2 reels</span>
-                                </li>
-                            </ul>
-                            <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
-                        </div>
-                        <div class="package-pricing-box">
-                            <span class="package-price-label">Full Event</span>
-                            <ul class="package-features">
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Up to 6 hours</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>150+ edited photos</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>3 reels</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Highlight video</span>
-                                </li>
-                            </ul>
-                            <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
-                        </div>
-                        <div class="package-pricing-box">
-                            <span class="package-price-label">Premium</span>
-                            <ul class="package-features">
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>Up to 8 hours</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>250+ edited photos</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>4 reels</span>
-                                </li>
-                                <li class="package-feature-item">
-                                    <span class="package-check-icon" aria-hidden="true">✓</span>
-                                    <span>2–3 minute highlight film</span>
-                                </li>
-                            </ul>
-                            <a href="#enquiry" class="btn btn-gold btn-block">Enquire Now</a>
-                        </div>
-                    </div>
-                    <p class="package-tier-note">Custom packages available based on event duration, coverage and deliverables.</p>
+                    <p class="package-tier-note" style="text-align: center;">Pricing: Custom Quote. Contact us for pricing.</p>
                 </div>
             </div>
         </section>
@@ -2435,28 +2472,36 @@
                                     <legend class="form-label">What services do you need? *</legend>
                                     <div class="checkbox-group">
                                         <label class="checkbox-label">
-                                            <input type="checkbox" name="services" value="Reel Videography">
-                                            <span>Reel Videography</span>
+                                            <input type="checkbox" name="services" value="Social Media Management">
+                                            <span>Social Media Management</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="services" value="Content &amp; Reel Production">
+                                            <span>Content &amp; Reel Production</span>
                                         </label>
                                         <label class="checkbox-label">
                                             <input type="checkbox" name="services" value="Photography">
                                             <span>Photography</span>
                                         </label>
                                         <label class="checkbox-label">
-                                            <input type="checkbox" name="services" value="Website">
-                                            <span>Website</span>
+                                            <input type="checkbox" name="services" value="Website Development">
+                                            <span>Website Development</span>
                                         </label>
                                         <label class="checkbox-label">
-                                            <input type="checkbox" name="services" value="Social Media Marketing">
-                                            <span>Social Media Marketing</span>
+                                            <input type="checkbox" name="services" value="Branding &amp; Creative Design">
+                                            <span>Branding &amp; Creative Design</span>
                                         </label>
                                         <label class="checkbox-label">
-                                            <input type="checkbox" name="services" value="Event Photography &amp; Videography">
-                                            <span>Event Photography &amp; Videography</span>
+                                            <input type="checkbox" name="services" value="Event &amp; Promotional Marketing">
+                                            <span>Event &amp; Promotional Marketing</span>
                                         </label>
                                         <label class="checkbox-label">
-                                            <input type="checkbox" id="pkg-checkbox" name="services" value="Complete Brand Package">
-                                            <span><strong>Complete Brand Package</strong></span>
+                                            <input type="checkbox" name="services" value="Video Editing &amp; Post-Production">
+                                            <span>Video Editing &amp; Post-Production</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="pkg-checkbox" name="services" value="Bundled or Custom Project">
+                                            <span><strong>Bundled or Custom Project</strong></span>
                                         </label>
                                     </div>
                                 </fieldset>
@@ -2576,24 +2621,35 @@
 
         // Portfolio Filter Logic
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const workCards = document.querySelectorAll('.work-card');
+        const workCards = document.querySelectorAll('#work .work-card');
+        const subFilters = document.querySelector('.work-subfilters');
+        const photoTypes = ['cafes', 'bar', 'events'];
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                const value = btn.dataset.filter;
+                const isSub = subFilters.contains(btn);
 
-                const filterValue = btn.getAttribute('data-filter');
+                btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+                if (!isSub) {
+                    subFilters.hidden = value !== 'photography';
+                    subFilters.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+                }
 
                 workCards.forEach(card => {
-                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
+                    const category = card.dataset.category;
+                    const show = value === 'all' || category === value || (value === 'photography' && photoTypes.includes(category));
+                    card.style.display = show ? 'block' : 'none';
+                    if (!show) card.querySelector('video')?.pause();
                 });
             });
         });
+
+        // Only one video plays at a time
+        const workVideos = document.querySelectorAll('.work-card video');
+        workVideos.forEach(video => video.addEventListener('play', () => {
+            workVideos.forEach(other => { if (other !== video) other.pause(); });
+        }));
 
         // Helper to select package directly from CTA button
         function preselectPackage() {
