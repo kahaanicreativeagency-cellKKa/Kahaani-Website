@@ -512,6 +512,59 @@
             gap: 2rem;
         }
 
+        .work-card[hidden] {
+            display: none !important;
+        }
+
+        .work-card.work-card-reveal {
+            animation: work-card-slide-down 520ms cubic-bezier(.22,.61,.36,1) both;
+        }
+
+        @keyframes work-card-slide-down {
+            from {
+                opacity: 0;
+                transform: translateY(-14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .work-expand-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.25rem;
+        }
+
+        .work-expand-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.75rem 0.25rem;
+            border: 0;
+            border-bottom: 1px solid currentColor;
+            background: transparent;
+            color: var(--color-text);
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .work-expand-btn .work-expand-arrow {
+            display: inline-block;
+            font-size: 1rem;
+            line-height: 1;
+            transition: transform 320ms ease;
+        }
+
+        .work-expand-btn.is-expanded .work-expand-arrow {
+            transform: rotate(180deg);
+        }
+
         .work-card {
             background-color: var(--color-bg);
             border: 1px solid var(--color-border);
@@ -1465,132 +1518,6 @@
             .footer-logo { font-size: 2.6rem; }
             .footer-bottom { align-items: flex-start; flex-direction: column; }
         }
-        /* Editorial creative canvas: desktop enhancement only */
-        .creative-canvas {
-            --mx: 0px;
-            --my: 0px;
-            position: relative;
-            height: 520px;
-            min-width: 0;
-            overflow: hidden;
-            display: none;
-        }
-        .canvas-grid {
-            position: absolute;
-            inset: 4% 2% 3% 4%;
-            opacity: 0.34;
-            background-image:
-                linear-gradient(to right, #c9c9c2 1px, transparent 1px),
-                linear-gradient(to bottom, #c9c9c2 1px, transparent 1px);
-            background-size: 74px 74px;
-            mask-image: linear-gradient(135deg, transparent 3%, #000 22%, #000 78%, transparent 97%);
-        }
-        .canvas-word {
-            --rotate: 0deg;
-            --px: 0px;
-            --py: 0px;
-            position: absolute;
-            z-index: 3;
-            display: block;
-            color: #111;
-            font-family: var(--font-heading);
-            line-height: 0.82;
-            white-space: nowrap;
-            transform: translate(var(--px), var(--py)) rotate(var(--rotate));
-            transition: transform 280ms cubic-bezier(.2,.7,.2,1), color 280ms ease;
-            will-change: transform;
-        }
-        .canvas-word:hover { color: var(--color-accent-primary); transform: translate(var(--px), var(--py)) rotate(calc(var(--rotate) + 2deg)) scale(1.025); }
-        .canvas-word--create { top: 8%; left: 11%; font-size: 5.1rem; --rotate: -8deg; }
-        .canvas-word--shoot { top: 30%; right: 2%; font-size: 2.15rem; --rotate: 5deg; }
-        .canvas-word--design { top: 43%; left: 25%; font-size: 3.55rem; --rotate: -3deg; color: var(--color-accent-primary); }
-        .canvas-word--edit { bottom: 21%; left: 2%; font-size: 5.35rem; --rotate: 4deg; }
-        .canvas-word--strategy { top: 19%; right: 4%; font-family: var(--font-body); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; --rotate: -90deg; }
-        .canvas-word--story { bottom: 8%; right: 0; font-family: var(--font-body); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; --rotate: 0deg; }
-        .canvas-word--grow { top: 61%; right: 8%; font-size: 2.65rem; --rotate: -5deg; color: #8b8b85; }
-        .canvas-star {
-            position: absolute;
-            z-index: 2;
-            left: 43%;
-            top: 31%;
-            color: var(--color-accent-primary);
-            font-size: 5.8rem;
-            line-height: 1;
-            animation: canvas-star-turn 18s linear infinite;
-        }
-        @keyframes canvas-star-turn { to { transform: rotate(360deg); } }
-        .canvas-dot {
-            position: absolute;
-            z-index: 2;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--color-accent-primary);
-        }
-        .canvas-dot--one { right: 20%; top: 11%; }
-        .canvas-dot--two { left: 12%; bottom: 12%; width: 6px; height: 6px; }
-        .canvas-crosshair {
-            position: absolute;
-            z-index: 2;
-            width: 18px;
-            height: 18px;
-            opacity: 0.55;
-        }
-        .canvas-crosshair::before, .canvas-crosshair::after {
-            content: '';
-            position: absolute;
-            background: #111;
-        }
-        .canvas-crosshair::before { left: 8px; top: 0; width: 1px; height: 18px; }
-        .canvas-crosshair::after { left: 0; top: 8px; width: 18px; height: 1px; }
-        .canvas-crosshair--one { left: 4%; top: 24%; }
-        .canvas-crosshair--two { right: 8%; bottom: 27%; }
-        .canvas-label {
-            position: absolute;
-            z-index: 4;
-            color: #77776f;
-            font-size: 0.54rem;
-            font-weight: 800;
-            letter-spacing: 0.13em;
-        }
-        .canvas-label--studio { left: 3%; top: 3%; }
-        .canvas-label--location { right: 3%; top: 5%; }
-        .canvas-label--impact { left: 4%; bottom: 3%; color: var(--color-accent-primary); }
-        .canvas-label--est { right: 3%; bottom: 2%; }
-
-        @media (min-width: 1024px) {
-            .hero-section .hero-grid {
-                display: grid;
-                grid-template-columns: minmax(0, 1.18fr) minmax(390px, 0.82fr);
-                gap: 1.5rem;
-                align-items: center;
-            }
-            .hero-section .hero-title { font-size: clamp(6.2rem, 7.6vw, 8.1rem); max-width: 760px; }
-            .creative-canvas { display: block; }
-        }
-        @media (min-width: 768px) and (max-width: 1023px) {
-            .hero-section .hero-grid {
-                display: grid;
-                grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-                gap: 1.2rem;
-                align-items: center;
-            }
-            .hero-section .hero-title { font-size: 5.2rem; }
-            .creative-canvas { display: block; height: 390px; }
-            .canvas-word--create { font-size: 3.7rem; }
-            .canvas-word--edit { font-size: 3.8rem; }
-            .canvas-word--design { font-size: 2.7rem; }
-            .canvas-word--story { display: none; }
-            .canvas-star { font-size: 4.2rem; }
-        }
-        @media (max-width: 767px) {
-            .creative-canvas { display: none; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .canvas-star { animation: none; }
-            .canvas-word { transition: none; }
-        }
-
         .work-filters[hidden] { display: none; }
         .work-video-wrapper video { width: 100%; height: 100%; object-fit: contain; background: #111; }
 
@@ -1661,25 +1588,6 @@
                             <a href="#work" class="btn btn-primary">View Our Work</a>
                             <a href="#enquiry" class="btn btn-secondary">Get Started</a>
                         </div>
-                    </div>
-                    <div class="creative-canvas" aria-label="Kahaani creative studio graphic composition">
-                        <div class="canvas-grid" aria-hidden="true"></div>
-                        <span class="canvas-crosshair canvas-crosshair--one" aria-hidden="true"></span>
-                        <span class="canvas-crosshair canvas-crosshair--two" aria-hidden="true"></span>
-                        <span class="canvas-dot canvas-dot--one" aria-hidden="true"></span>
-                        <span class="canvas-dot canvas-dot--two" aria-hidden="true"></span>
-                        <span class="canvas-word canvas-word--create" data-depth="0.8">CREATE.</span>
-                        <span class="canvas-word canvas-word--shoot" data-depth="1.15">SHOOT.</span>
-                        <span class="canvas-word canvas-word--design" data-depth="0.55">DESIGN.</span>
-                        <span class="canvas-word canvas-word--edit" data-depth="1.35">EDIT.</span>
-                        <span class="canvas-word canvas-word--strategy" data-depth="0.7">STRATEGY.</span>
-                        <span class="canvas-word canvas-word--story" data-depth="1">STORYTELLING.</span>
-                        <span class="canvas-word canvas-word--grow" data-depth="1.45">GROW.</span>
-                        <span class="canvas-star" aria-hidden="true">✳</span>
-                        <span class="canvas-label canvas-label--studio">INDEPENDENT CREATIVE STUDIO</span>
-                        <span class="canvas-label canvas-label--location">HYDERABAD, INDIA</span>
-                        <span class="canvas-label canvas-label--impact">IDEAS INTO IMPACT.</span>
-                        <span class="canvas-label canvas-label--est">EST. CREATIVE THINKING.</span>
                     </div>
                 </div>
                 <div class="hero-gallery" aria-label="Featured Kahaani creative work">
@@ -2261,6 +2169,12 @@
                         </div>
                     </article>
                 </div>
+                <div class="work-expand-wrap">
+                    <button class="work-expand-btn" type="button" aria-expanded="false" hidden>
+                        <span class="work-expand-label">View More Work</span>
+                        <span class="work-expand-arrow" aria-hidden="true">↓</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -2746,35 +2660,6 @@
             });
         }
 
-        // Editorial hero canvas: restrained, pointer-only parallax.
-        const creativeCanvas = document.querySelector('.creative-canvas');
-        const canvasWords = creativeCanvas ? creativeCanvas.querySelectorAll('.canvas-word') : [];
-        const canUseCanvasMotion = creativeCanvas &&
-            window.matchMedia('(min-width: 768px)').matches &&
-            window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-            !reducedMotion;
-
-        if (canUseCanvasMotion) {
-            creativeCanvas.addEventListener('pointermove', event => {
-                const rect = creativeCanvas.getBoundingClientRect();
-                const normalizedX = (event.clientX - rect.left) / rect.width - 0.5;
-                const normalizedY = (event.clientY - rect.top) / rect.height - 0.5;
-
-                canvasWords.forEach(word => {
-                    const depth = Number(word.dataset.depth || 1);
-                    word.style.setProperty('--px', `${normalizedX * depth * 12}px`);
-                    word.style.setProperty('--py', `${normalizedY * depth * 9}px`);
-                });
-            });
-
-            creativeCanvas.addEventListener('pointerleave', () => {
-                canvasWords.forEach(word => {
-                    word.style.setProperty('--px', '0px');
-                    word.style.setProperty('--py', '0px');
-                });
-            });
-        }
-
         // Mobile Menu Toggle logic
         const menuToggle = document.querySelector('.mobile-menu-toggle');
         const navLinks = document.querySelector('.nav-links');
@@ -2795,9 +2680,80 @@
 
         // Portfolio Filter Logic
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const workCards = document.querySelectorAll('#work .work-card');
+        const workGrid = document.querySelector('#work .work-grid');
+        const workCards = Array.from(document.querySelectorAll('#work .work-card'));
         const subFilters = document.querySelector('.work-subfilters');
+        const workExpandWrap = document.querySelector('.work-expand-wrap');
+        const workExpandBtn = document.querySelector('.work-expand-btn');
+        const workExpandLabel = document.querySelector('.work-expand-label');
+        const workExpandArrow = document.querySelector('.work-expand-arrow');
         const photoTypes = ['cafes', 'bar', 'events'];
+        const originalWorkOrder = [...workCards];
+        let allWorkExpanded = false;
+
+        const restoreOriginalWorkOrder = () => {
+            const fragment = document.createDocumentFragment();
+            originalWorkOrder.forEach(card => fragment.appendChild(card));
+            workGrid.appendChild(fragment);
+        };
+
+        const pauseHiddenVideos = () => {
+            workCards.forEach(card => {
+                if (card.hidden) card.querySelector('video')?.pause();
+            });
+        };
+
+        const setRevealAnimation = (cards) => {
+            cards.forEach((card, index) => {
+                card.classList.remove('work-card-reveal');
+                void card.offsetWidth;
+                card.style.animationDelay = `${Math.min(index * 45, 270)}ms`;
+                card.classList.add('work-card-reveal');
+            });
+            window.setTimeout(() => {
+                cards.forEach(card => {
+                    card.classList.remove('work-card-reveal');
+                    card.style.animationDelay = '';
+                });
+            }, 900);
+        };
+
+        const applyAllWork = (expanded) => {
+            allWorkExpanded = expanded;
+            restoreOriginalWorkOrder();
+
+            if (expanded) {
+                workCards.forEach(card => { card.hidden = false; });
+                setRevealAnimation(workCards);
+            } else {
+                const categoryPreview = Object.fromEntries(photoTypes.map(category => [
+                    category,
+                    originalWorkOrder.filter(card => card.dataset.category === category).slice(0, 2)
+                ]));
+                const preview = [
+                    categoryPreview.cafes[0], categoryPreview.bar[0], categoryPreview.events[0],
+                    categoryPreview.cafes[1], categoryPreview.bar[1], categoryPreview.events[1]
+                ].filter(Boolean);
+                const previewSet = new Set(preview);
+                const remaining = originalWorkOrder.filter(card => !previewSet.has(card));
+                const fragment = document.createDocumentFragment();
+                preview.concat(remaining).forEach(card => fragment.appendChild(card));
+                workGrid.appendChild(fragment);
+
+                workCards.forEach(card => { card.hidden = !previewSet.has(card); });
+                setRevealAnimation(preview);
+            }
+
+            workExpandWrap.hidden = workCards.length <= 6;
+            workExpandBtn.hidden = workCards.length <= 6;
+            workExpandBtn.classList.toggle('is-expanded', expanded);
+            workExpandBtn.setAttribute('aria-expanded', String(expanded));
+            workExpandLabel.textContent = expanded ? 'Show Less' : 'View More Work';
+            workExpandArrow.textContent = expanded ? '↑' : '↓';
+            pauseHiddenVideos();
+        };
+
+        workExpandBtn.addEventListener('click', () => applyAllWork(!allWorkExpanded));
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2805,19 +2761,34 @@
                 const isSub = subFilters.contains(btn);
 
                 btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+
                 if (!isSub) {
                     subFilters.hidden = value !== 'photography';
                     subFilters.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
                 }
 
+                if (value === 'all' && !isSub) {
+                    applyAllWork(false);
+                    return;
+                }
+
+                restoreOriginalWorkOrder();
+                allWorkExpanded = false;
+                workExpandBtn.classList.remove('is-expanded');
+                workExpandBtn.setAttribute('aria-expanded', 'false');
+                workExpandWrap.hidden = true;
+                workExpandBtn.hidden = true;
+
                 workCards.forEach(card => {
                     const category = card.dataset.category;
-                    const show = value === 'all' || category === value || (value === 'photography' && photoTypes.includes(category));
-                    card.style.display = show ? 'block' : 'none';
-                    if (!show) card.querySelector('video')?.pause();
+                    const show = category === value || (value === 'photography' && photoTypes.includes(category));
+                    card.hidden = !show;
                 });
+                pauseHiddenVideos();
             });
         });
+
+        applyAllWork(false);
 
         // Only one video plays at a time
         const workVideos = document.querySelectorAll('.work-card video');
